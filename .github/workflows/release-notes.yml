@@ -19,7 +19,7 @@ permissions: {}
 
 jobs:
   inline:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SELF_HOSTED_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       # Reads pull request descriptions and edits the release body.

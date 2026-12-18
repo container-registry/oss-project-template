@@ -42,7 +42,7 @@ concurrency:
 jobs:
   chart-quality:
     name: Chart Quality Gate
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.SELF_HOSTED_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read
