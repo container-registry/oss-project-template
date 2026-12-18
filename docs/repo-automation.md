@@ -61,6 +61,12 @@ short version of this in a header comment; this is the map.
 Use a fine-grained personal access token scoped to this repository, with **Administration: read and write** and
 **Metadata: read**.
 
+## Variables
+
+| Variable | Used by | Without it |
+|----------|---------|------------|
+| `RUNNER` | every job except `scorecard.yml` | Jobs run on `ubuntu-latest`. A private repository sets it to its self-hosted runner label, because GitHub bills hosted minutes there and public repositories run free. |
+
 ## Things That Will Bite You
 
 - **The release pull request's runs wait for approval.** GitHub holds every run on a branch pushed by

@@ -21,7 +21,7 @@ permissions: {}
 
 jobs:
   welcome:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     permissions:
       issues: write

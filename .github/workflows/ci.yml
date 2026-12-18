@@ -34,7 +34,7 @@ jobs:
   build:
     name: Build
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -63,7 +63,7 @@ jobs:
   test:
     name: Test
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -92,7 +92,7 @@ jobs:
   lint:
     name: Lint Go
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -121,7 +121,7 @@ jobs:
   license-check:
     name: License Check
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -154,7 +154,7 @@ jobs:
 
   vuln-check:
     name: Vulnerability Check
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     # pull-requests: write is used only by the sticky-comment step. It covers
     # issue comments on pull requests, so issues: write is not needed.
@@ -224,7 +224,7 @@ jobs:
   tidy:
     name: Tidy
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -251,7 +251,7 @@ jobs:
   image:
     name: Image
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read

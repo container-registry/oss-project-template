@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: write
@@ -87,7 +87,7 @@ jobs:
   # breaks the jobs above that read the unprefixed ones. `task bootstrap
   # --chart=none` removes this job and publish-helm-chart.
   release-please-chart:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: write
@@ -144,7 +144,7 @@ jobs:
     needs: [release-please, release-notes, publish-image, publish-release-assets]
     # A failed notes step must not hold back the rest.
     if: ${{ !cancelled() && needs.release-please.outputs.release_created == 'true' && needs.publish-image.result == 'success' && needs.publish-release-assets.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: write
