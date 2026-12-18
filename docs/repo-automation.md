@@ -65,7 +65,7 @@ Use a fine-grained personal access token scoped to this repository, with **Admin
 
 | Variable | Used by | Without it |
 |----------|---------|------------|
-| `RUNNER` | every job except `scorecard.yml` | Jobs run on `ubuntu-latest`. A private repository sets it to its self-hosted runner label, because GitHub bills hosted minutes there and public repositories run free. |
+| `SELF_HOSTED_RUNNER` | every job except `scorecard.yml` | Jobs run on `ubuntu-latest`. A private repository sets it to its self-hosted runner label, because GitHub bills hosted minutes there and public repositories run free. Set it on the repository, not the organization: a public repository that inherits it queues forever on a runner group that refuses public repositories. |
 
 ## Things That Will Bite You
 
