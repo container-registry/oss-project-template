@@ -20,6 +20,8 @@ runs:
       uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
       with:
         go-version-file: go.mod
+        # Self-hosted runners can keep the Go caches on local disk. Archiving a shared one is slow enough to time jobs out.
+        cache: ${{ runner.environment == 'github-hosted' }}
 
     - name: Install Task
       shell: bash
